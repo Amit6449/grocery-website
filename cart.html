@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f2f2f2;
+            padding-top: 50px;
+        }
+
+        .box {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Your Cart</h2>
+        <p>Total Items: <span id="cart-items">0</span></p>
+        <button onclick="goHome()">Continue Shopping</button>
+        <button onclick="goPayment()">Proceed to Payment</button>
+    </div>
+
+    <script>
+        let savedCount = localStorage.getItem("cartCount");
+        document.getElementById("cart-items").innerText = savedCount ? savedCount : 0;
+
+        function goHome() {
+            window.location.href = "index.html";
+        }
+
+        function goPayment() {
+            window.location.href = "payment.html";
+        }
+    </script>
+
+</body>
+</html>
